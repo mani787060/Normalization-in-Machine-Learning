@@ -1,52 +1,58 @@
-## Normalization in Machine Learning
+# Feature Scaling: Min-Max Normalization Pipelines
+[![Machine Learning](https://img.shields.io/badge/Domain-Feature%20Engineering-blue)](https://scikit-learn.org/)
+[![Mathematics](https://img.shields.io/badge/Math-Min--Max%20Scaling%20%5B0%2C1%5D-orange)](https://en.wikipedia.org/wiki/Feature_scaling#Rescaling_(min-max_normalization))
+[![Dataset](https://img.shields.io/badge/Dataset-Wine%20Chemical%20Analysis-green)](./Wine%20dataset.csv)
 
-# Overview:-
--> This project explores the concept of **Normalization**, a feature scaling technique that rescales numerical features into a fixed range, typically between 0 and 1.  
--> Normalization ensures that all variables contribute equally to the model and prevents features with large ranges from dominating others.
+## 🏗️ Project Overview
+When training distance-based algorithms (such as K-Nearest Neighbors, Support Vector Machines) or optimization-heavy frameworks (like Artificial Neural Networks), the numeric scale of raw features can inadvertently bias the model. If a feature spanning values in the hundreds is processed alongside a feature spanning single digits, the larger feature will dominate the model's cost function.
 
-# Objectives:-
--> Understand the concept and importance of normalization.  
--> Learn how to use `MinMaxScaler` from `sklearn.preprocessing`.  
--> Compare the distribution of features before and after normalization.  
--> Visualize how normalization affects data values and patterns.
+This repository demonstrates the technical application of **Min-Max Normalization** utilizing Scikit-Learn's `MinMaxScaler`. Using the multi-class **Wine Dataset**, this project walks through the systematic rescaling of diverse continuous attributes—such as *Alcohol*, *Malic Acid*, and *Magnesium*—into a tightly bound, uniform interval of **0 to 1**, ensuring equitable feature contribution during model optimization.
 
+---
 
-# Techniques / Concepts Used:-
--> "MinMaxScaler" from `sklearn.preprocessing`  
--> Data visualization using **Matplotlib** and **Seaborn**  
--> Comparison between **Standardization** and **Normalization**  
--> Real dataset demonstration using a CSV file  
+## 🛠️ Technical Concepts & Mechanics
 
+### 1. The Mathematical Transformation
+Normalization maps every continuous coordinate to a relative position within a fixed bounding window (typically $[0, 1]$). Each raw value $x$ within a feature column is transformed according to the formula:
 
-# Dataset:-
--> A sample dataset containing numerical columns was used to demonstrate normalization effects.  
--> Each column’s values were scaled between 0 and 1 using `MinMaxScaler`.
+$$x_{scaled} = \frac{x - x_{min}}{x_{max} - x_{min}}$$
 
+Where:
+*   $x_{min}$ = The minimum value observed in the feature column.
+*   $x_{max}$ = The maximum value observed in the feature column.
+*   **Result:** The entire column's landscape is compressed such that the lowest value becomes exactly **0** and the highest value becomes exactly **1**.
 
-# Implementation Steps:-
-1. Import required libraries (`numpy`, `pandas`, `matplotlib`, `sklearn`)  
-2. Load the dataset  
-3. Apply `MinMaxScaler` for feature scaling  
-4. Compare data before and after normalization  
-5. Visualize feature distributions using boxplots and histograms  
+### 2. Normalization vs. Standardization
+While both techniques resolve scale disparities, they serve distinct architectural boundaries:
+*   **Standardization (`StandardScaler`):** Centers data around a mean of 0 with a standard deviation of 1. It does not cap the range and is highly robust to extreme outliers.
+*   **Normalization (`MinMaxScaler`):** Compresses data into a strict, predefined range. It is highly effective when the data distribution does not follow a normal (Gaussian) curve, making it ideal for neural networks and algorithms that expect bounded input spaces.
 
+### 3. Pipeline Distribution Auditing
+Using **Matplotlib** and **Seaborn**, the workflow validates the data boundaries before and after scaling:
+*   **Histograms with KDE:** Confirming that the relative frequency, skewness, and original shape of the distribution remain entirely unchanged—only the axis limits shift.
+*   **Boxplots:** Monitoring boundary walls to verify that no data point escapes the strict $[0, 1]$ threshold.
 
-# Key Observations:-
--> Normalization compresses values into a 0–1 range.  
--> It’s best suited for algorithms sensitive to scale (like KNN, SVM, Neural Networks).  
--> Unlike standardization, normalization depends on the data’s **min** and **max** values.  
+---
 
+## 💻 Tech Stack
+*   **Language:** Python 3.9+
+*   **Data Architecture:** Pandas, NumPy
+*   **Machine Learning Toolset:** Scikit-Learn (`MinMaxScaler`)
+*   **Visualization Suite:** Matplotlib, Seaborn
+*   **Environment:** Jupyter Notebook
 
-# Conclusion:-
--> Normalization ensures consistent feature scaling across datasets, which improves model performance and stability, especially for distance-based algorithms.
+---
 
+## 🚀 Getting Started
 
-# Technologies Used:-
--> Python   
--> NumPy  
--> Pandas  
--> Scikit-learn  
--> Matplotlib  
--> Seaborn  
-**Mani Ratan**  
-Learning Machine Learning through hands-on, topic-based projects 🚀  
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/your-username/feature-scaling-normalization-ml.git](https://github.com/your-username/feature-scaling-normalization-ml.git)
+
+2. **Install Dependencies:**
+   ```bash
+   pip install pandas numpy scikit-learn matplotlib seaborn
+
+3. **Run the Implementation:**
+   Open `Normalization-in-Machine-Learning.ipynb` to step through the data scaling arrays and visual distribution profiles.
+   
