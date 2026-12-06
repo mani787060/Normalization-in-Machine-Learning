@@ -267,11 +267,3 @@ Some useful extensions for this project include:
 Feature scaling is an important part of machine learning preprocessing, particularly for algorithms that depend on distances or gradient-based optimization.
 
 Min-Max Normalization provides a simple way to transform numerical features into a common range. Understanding when and how to apply it helps build more reliable machine learning workflows.
-
----
-
-**Author:** Mani Ratan
-
-**GitHub:** [mani787060](https://github.com/mani787060)
-
-**Repository:** [Normalization-in-Machine-Learning](https://github.com/mani787060/Normalization-in-Machine-Learning)
